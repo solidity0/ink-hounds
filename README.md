@@ -1,6 +1,6 @@
 # Ink Pups — whitelist
 
-Whitelist site for Ink Pups. Visitors play with the real Ink Pups generator (Calm a hellhound), get their own piece, and apply with their wallet address, X handle, Discord username and a short answer. Applications go to a Google Sheet.
+Whitelist site for Ink Pups. Visitors play with the real Ink Pups generator (Tame a hellhound), get their own piece, and apply with their wallet address, X handle, Discord username and a short answer. Applications go to a Google Sheet.
 
 Setup (Google Sheet, settings, renaming, custom domain): see [SETUP.md](SETUP.md).
 
