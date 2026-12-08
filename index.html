@@ -22,13 +22,13 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-    <p class="eyebrow">Whitelist is open</p>
+    <p class="eyebrow">The pit is open</p>
     <h1><span class="c-name">Ink Pups</span></h1>
     <p class="tagline">Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.</p>
     <ol class="steps">
       <li><span>1</span>Tame a hellhound</li>
-      <li><span>2</span>Get your piece</li>
-      <li><span>3</span>Apply for whitelist</li>
+      <li><span>2</span>Keep your pup</li>
+      <li><span>3</span>Send adoption papers</li>
     </ol>
     <a class="btn primary" href="#play">Meet your pup</a>
     </div>
@@ -42,7 +42,7 @@
   </section>
 
   <section id="pass" class="panel" hidden>
-    <h2>Your piece</h2>
+    <h2>Your pup</h2>
     <div class="pass">
       <div class="pass-art"><img id="pass-img" alt="Your piece"></div>
       <div class="pass-info">
@@ -58,8 +58,8 @@
   </section>
 
   <section id="apply" class="panel locked">
-    <h2>Apply for whitelist</h2>
-    <p class="hint" id="apply-lock">Play above first. Your piece goes in with your application.</p>
+    <h2>Adoption papers</h2>
+    <p class="hint" id="apply-lock">Tame a pup first. It comes with your papers.</p>
     <form id="apply-form" novalidate>
       <label>Wallet address
         <input name="wallet" id="f-wallet" autocomplete="off" spellcheck="false" placeholder="Paste your wallet address" required>
@@ -78,19 +78,19 @@
         <small class="err" data-for="answer"></small>
       </label>
       <label class="hp" aria-hidden="true">Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn primary" type="submit" id="submit">Submit application</button>
+      <button class="btn primary" type="submit" id="submit">Send papers</button>
       <p class="status" id="status" role="status"></p>
     </form>
   </section>
 
   <section id="done" class="panel" hidden>
-    <h2>You're in the queue</h2>
-    <p>Your application for <span class="c-name">Ink Pups</span> was received. Results go out on X and Discord.</p>
+    <h2>Papers received</h2>
+    <p>Your adoption papers are in. Results go out on X and Discord.</p>
     <a class="btn primary" id="share-x" target="_blank" rel="noopener">Share on X</a>
   </section>
 </main>
 
-<footer class="foot"><span class="c-name">Ink Pups</span> · whitelist</footer>
+<footer class="foot">handle with care · they bite</footer>
 
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>

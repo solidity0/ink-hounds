@@ -7,7 +7,7 @@
   const base = String(rnd());
   const BITES = 3;
   let n = 1, piece = null, calm = 0, down = false, over = false, lastPt = null, lastMoveT = 0, raf = 0, won = false, lost = false, lastT = 0;
-  let bites = 0, snapAt = 0, warnAt = 0, snapping = false, warned = false, roughT = 0;
+  let bites = 0, snapAt = 0, warnAt = 0, snapping = false, warned = false, roughT = 0, avg = 0;
 
   document.head.appendChild(el('style', null, `
     .pp{display:grid;gap:12px;padding:clamp(14px,3vw,24px);justify-items:center}
@@ -24,17 +24,22 @@
     .pp-dog.calm{border-color:#ffae00!important;box-shadow:0 0 60px #ffae0088!important}
     .pp-stage{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
     .pp .meter{width:min(80vw,360px)}
-    .pp-speed{width:min(80vw,360px);height:6px;border-radius:9px;background:linear-gradient(90deg,#555 0 15%,#3ddc84 15% 62%,#ff3b1f 62%);position:relative;opacity:.85}
+    .pp-speed{width:min(80vw,360px);height:6px;border-radius:9px;background:linear-gradient(90deg,#555 0 2%,#3ddc84 2% 65%,#ff3b1f 65%);position:relative;opacity:.85}
     .pp-speed b{position:absolute;top:-4px;width:4px;height:14px;background:#fff;border-radius:2px;left:0;transition:left .1s}
     .pp-heart{position:absolute;font-size:22px;pointer-events:none;animation:heart .9s ease-out forwards}
     @keyframes heart{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(-50%,-160%) scale(1.3)}}
+    .pp{transition:background .8s;border-radius:14px}
+    .pp.tamed{background:radial-gradient(circle at 50% 45%,#2fbf5f,#0f5a2a 70%,#06301a)}
+    .pp.tamed .meter>i{background:#3ddc84!important;box-shadow:0 0 14px #3ddc84!important}
+    .pp.tamed .pp-dog{border-color:#3ddc84!important;box-shadow:0 0 70px #3ddc84aa!important}
+    .pp.tamed .big{color:#eaffef!important}
     .pp-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000c;text-align:center;padding:16px}`));
 
   const box = el('div', 'pp');
   box.innerHTML = '<div class="pp-top"><span class="pp-stage"></span><span class="pp-bites"></span></div><p class="big pp-msg"></p>' +
     '<div class="pp-dog"><img alt="Ink Pup"></div>' +
     '<div class="meter"><i></i></div><div class="pp-speed" title="Stroke speed"><b></b></div>' +
-    '<p class="muted pp-tip">Stroke it slowly, keep the needle in the green. When the ring flashes red, get your hand off it fast.</p>' +
+    '<p class="muted pp-tip">Stroke it steadily, keep the needle in the green. When the ring flashes red, get your hand off it fast.</p>' +
     '<button class="btn ghost pp-next" type="button">Meet another pup</button>';
   stage.appendChild(box);
   const dog = box.querySelector('.pp-dog'), img = dog.querySelector('img'), bar = box.querySelector('.meter i'), msg = box.querySelector('.pp-msg'),
@@ -45,8 +50,8 @@
   function scheduleSnap(now) {
     // the calmer it gets, the more it tests you: shorter gaps and shorter warnings
     const lv = level();
-    const gap = [2600, 2000, 1500][lv] + Math.random() * [2000, 1600, 1200][lv];
-    const warn = [650, 520, 420][lv];
+    const gap = [3200, 2600, 2100][lv] + Math.random() * [2400, 2000, 1500][lv];
+    const warn = [1000, 850, 700][lv];
     warnAt = now + gap; snapAt = warnAt + warn; warned = false;
   }
   function drawBites() { bitesEl.innerHTML = Array.from({ length: BITES }, (_, i) => '<span class="' + (i < bites ? 'gone' : '') + '">🩸</span>').join(''); }
@@ -57,7 +62,7 @@
     const traits = G.rollTraits(seed, { locks: { vibe: ['feral'] } });
     piece = { seed, traits, index: n };
     img.src = svgUrl(G.renderSVG(piece, { animate: true }));
-    calm = 0; bites = 0; won = lost = false; snapping = false;
+    calm = 0; bites = 0; won = lost = false; snapping = false; avg = 0; box.classList.remove('tamed');
     dog.classList.remove('calm', 'warn', 'snap'); dog.querySelectorAll('.pp-over').forEach((o) => o.remove());
     drawBites(); scheduleSnap(performance.now());
   }
@@ -68,13 +73,14 @@
     if (e.pointerType !== 'mouse' && !down) return;
     if (lastPt && !snapping) {
       const d = Math.hypot(x - lastPt.x, y - lastPt.y), dt = Math.max(8, now - lastMoveT);
-      const speed = d / dt; // px per ms
-      needle.style.left = Math.min(100, (speed / 1.6) * 100) + '%';
-      if (speed > 1.0) { // too rough
-        calm = Math.max(0, calm - d * 0.05);
+      avg = avg * 0.8 + (d / dt) * 0.2; // smoothed stroke speed, px per ms (one jerky move doesn't count as rough)
+      const speed = avg;
+      needle.style.left = Math.min(100, (speed / 4) * 100) + '%';
+      if (speed > 2.6) { // too rough
+        calm = Math.max(0, calm - d * 0.03);
         if (now - roughT > 900) { roughT = now; toast('Too rough! Slow down.'); }
-      } else if (speed > 0.24) {
-        calm = Math.min(100, calm + Math.min(d, 30) * 0.026);
+      } else if (speed > 0.08) {
+        calm = Math.min(100, calm + Math.min(dt, 50) * 0.0085); // trust grows with time spent stroking steadily, not with how fast you scribble
         if (Math.random() < d / 260) {
           const h = el('span', 'pp-heart', calm > 66 ? '💛' : '✋'); h.style.left = x + 'px'; h.style.top = y + 'px';
           dog.appendChild(h); setTimeout(() => h.remove(), 900);
@@ -92,7 +98,7 @@
 
   function bitten() {
     bites++; drawBites();
-    calm = Math.max(0, calm - 30);
+    calm = Math.max(0, calm - 20);
     dog.classList.remove('bit'); void dog.offsetWidth; dog.classList.add('bit');
     if (bites >= BITES) {
       lost = true; dog.classList.remove('warn', 'snap');
@@ -106,7 +112,7 @@
     const dt = Math.min(64, t - (lastT || t)); lastT = t;
     if (!won && !lost) {
       if (!touching()) needle.style.left = '0%';
-      calm = Math.max(0, calm - dt * (touching() ? 0.004 : 0.009)); // trust fades fast if you leave it alone
+      calm = Math.max(0, calm - dt * (touching() ? 0.002 : 0.004)); // trust fades fast if you leave it alone
       if (!warned && t >= warnAt) { warned = true; dog.classList.add('warn'); }
       if (warned && !snapping && t >= snapAt) {
         snapping = true; dog.classList.remove('warn'); dog.classList.add('snap');
@@ -123,7 +129,7 @@
   }
 
   function win() {
-    won = true; dog.style.transform = ''; dog.classList.remove('warn', 'snap'); dog.classList.add('calm'); msg.textContent = 'It trusts you now.';
+    won = true; dog.style.transform = ''; dog.classList.remove('warn', 'snap'); dog.classList.add('calm'); box.classList.add('tamed'); msg.textContent = 'Tamed! It trusts you now.'; stg.textContent = 'Passed';
     const still = G.renderSVG(piece, { animate: false }), anim = G.renderSVG(piece, { animate: true });
     const name = G.characterName ? G.characterName(piece.index, piece.seed) : 'Ink Pup';
     setTimeout(() => done({ name, id: base + ':' + n, svg: anim, svgStatic: still, traits: piece.traits }), 700);
