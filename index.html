@@ -9,10 +9,11 @@
 <meta property="og:description" content="Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.">
 <meta name="theme-color" content="#0d0908">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
 <style>:root{--accent:#ff4a2e;--accent-2:#ffb347;--bg:#0d0908;}</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="site-ink-pups">
 <header class="top">
   <a class="brand" href="#top"><span class="c-name">Ink Pups</span></a>
   <nav class="social" id="social"></nav>
@@ -20,6 +21,7 @@
 
 <main id="top">
   <section class="hero">
+    <div class="hero-copy">
     <p class="eyebrow">Whitelist is open</p>
     <h1><span class="c-name">Ink Pups</span></h1>
     <p class="tagline">Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.</p>
@@ -29,6 +31,8 @@
       <li><span>3</span>Apply for whitelist</li>
     </ol>
     <a class="btn primary" href="#play">Meet your pup</a>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
   </section>
 
   <section id="play" class="panel">
@@ -92,6 +96,7 @@
 <script src="config.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="hero.js"></script>
 <script src="play.js"></script>
 </body>
 </html>
