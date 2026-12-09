@@ -7,11 +7,12 @@
 <meta name="description" content="Complete the requirements below, then apply for whitelist.">
 <meta property="og:title" content="Ink Pups — Whitelist">
 <meta property="og:description" content="Complete the requirements below, then apply for whitelist.">
-<meta name="theme-color" content="#ffcc33">
+<meta name="theme-color" content="#ffcc33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16132c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>:root{--accent:#ff4f8b;--accent-2:#1d1a39;--bg:#ffcc33;}</style>
 <link rel="stylesheet" href="style.css?v=ffd3e3b1">
-<link rel="stylesheet" href="theme.css?v=36b92ee9">
+<link rel="stylesheet" href="theme.css?v=542cb7b9">
 </head>
 <body class="site-ink-pups" data-dc-connect="Leash up with Discord" data-dc-login="Log in" data-dc-note="Leash up once and come back any time to see if you made the list. Your pup remembers you.">
 <header class="top">
@@ -46,12 +47,15 @@
     <div class="row me-actions"><a class="btn primary" id="me-go" href="#play"></a><button class="btn ghost" type="button" id="me-out">Log out</button></div>
   </section>
 
+
   <section id="tasks" class="panel">
     <h2>Requirements</h2>
     <p class="hint">Complete every requirement to unlock the application.</p>
     <ol class="reqs" id="reqs"></ol>
     <p class="fine reqs-note" id="reqs-note"></p>
   </section>
+
+
 
   <section id="apply" class="panel locked" hidden>
     <h2>Whitelist application</h2>
@@ -65,6 +69,7 @@
         <input name="x" id="f-x" autocomplete="off" spellcheck="false" placeholder="@yourhandle" required>
         <small class="err" data-for="x"></small>
       </label>
+
       <label><span id="q-label">Why do you want an Ink Pup?</span>
         <textarea name="answer" id="f-answer" rows="3" maxlength="500" required></textarea>
         <small class="err" data-for="answer"></small>
@@ -90,5 +95,6 @@
 <script src="app.js?v=d5da7e85"></script>
 <script src="music.js?v=17ace03a"></script>
 <script src="hero.js?v=add9ff10"></script>
+
 </body>
 </html>
