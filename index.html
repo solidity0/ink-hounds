@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ink Pups — Whitelist</title>
-<meta name="description" content="Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.">
+<meta name="description" content="Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.">
 <meta property="og:title" content="Ink Pups — Whitelist">
-<meta property="og:description" content="Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.">
+<meta property="og:description" content="Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.">
 <meta name="theme-color" content="#0d0908">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>:root{--accent:#ff4a2e;--accent-2:#ffb347;--bg:#0d0908;}</style>
@@ -24,13 +24,13 @@
     <div class="hero-copy">
     <p class="eyebrow">The pit is open</p>
     <h1><span class="c-name">Ink Pups</span></h1>
-    <p class="tagline">Scrawled ink hellhounds with burning eyes. Calm one down, then apply for the whitelist.</p>
+    <p class="tagline">Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.</p>
     <ol class="steps">
-      <li><span>1</span>Tame a hellhound</li>
-      <li><span>2</span>Keep your pup</li>
+      <li><span>1</span>Leash up with Discord</li>
+      <li><span>2</span>Run with the pack</li>
       <li><span>3</span>Send adoption papers</li>
     </ol>
-    <a class="btn primary" href="#play">Meet your pup</a>
+    <a class="btn primary" href="#tasks">Join the pack</a>
     </div>
     <div class="hero-art" id="hero-art" aria-hidden="true"></div>
   </section>
@@ -46,33 +46,19 @@
     <div class="row me-actions"><a class="btn primary" id="me-go" href="#play"></a><button class="btn ghost" type="button" id="me-out">Log out</button></div>
   </section>
 
-  <section id="play" class="panel">
-    <h2>Tame the pup</h2>
-    <p class="hint" id="play-hint">Stroke it slowly to earn its trust. Too rough makes it angrier. When the ring flashes red it is about to snap, so get your hand off it. 3 bites and it runs off.</p>
-    <div id="stage" class="stage"></div>
+
+  <section id="tasks" class="panel">
+    <h2>Pack check</h2>
+    <p class="hint">Hellhounds only go home with their own. Show us you're one of the pack.</p>
+    <ol class="reqs" id="reqs"></ol>
+    <p class="fine reqs-note" id="reqs-note"></p>
   </section>
 
-  <section id="pass" class="panel" hidden>
-    <div class="pass">
-      <div class="pass-card">
-        <h2 class="pass-tag">Your pup</h2>
-        <div class="pass-art"><img id="pass-img" alt="Your piece"></div>
-      </div>
-      <div class="pass-info">
-        <p class="pass-name" id="pass-name"></p>
-        <ul class="traits" id="pass-traits"></ul>
-        <p class="fine">A preview from the real <span class="c-name">Ink Pups</span> generator. It isn't the final mint.</p>
-        <div class="row">
-          <button class="btn" id="save-png" type="button">Save image</button>
-          <button class="btn ghost" id="replay" type="button">Play again</button>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <section id="apply" class="panel locked" hidden>
     <h2>Adoption papers</h2>
-    <p class="hint" id="apply-lock">Tame a pup first. It comes with your papers.</p>
+    <p class="hint" id="apply-lock">Prove you're one of the pack above, then the papers unlock.</p>
     <form id="apply-form" novalidate>
       <label>Wallet address
         <input name="wallet" id="f-wallet" autocomplete="off" spellcheck="false" placeholder="Paste your wallet address" required>
@@ -111,6 +97,6 @@
 <script src="engine.js"></script>
 <script src="app.js"></script>
 <script src="hero.js"></script>
-<script src="play.js"></script>
+
 </body>
 </html>
