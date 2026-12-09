@@ -52,3 +52,11 @@ input:focus,textarea:focus{border-color:var(--accent-2);box-shadow:0 0 16px #ff3
 .hero{grid-template-columns:1fr!important;text-align:center;justify-items:center}
 .hero .hero-copy{width:100%}
 .hero .tagline{margin-left:auto;margin-right:auto}
+/* result card: a metal dog tag hanging under the round portrait, traits as glowing ember chips */
+#pass .pass-card{padding-bottom:26px}
+#pass .pass-tag{left:50%;bottom:4px;transform:translateX(-50%);padding:8px 18px 8px 28px;border-radius:999px;font:700 16px/1 Kalam,cursive;color:#2a0a05;
+  background:linear-gradient(#e6e6e6,#8f8f8f);box-shadow:inset 0 2px 3px #fff9,0 6px 14px #000c}
+#pass .pass-tag::before{display:block;content:'';position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#1a0705}
+#pass .traits{display:flex;flex-wrap:wrap;gap:8px}
+#pass .traits li{display:flex;gap:6px;align-items:baseline;border-radius:999px;padding:6px 12px;border:1px solid #ff3b1f55;box-shadow:0 0 12px #ff3b1f22}
+#pass .traits b{display:inline}
