@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ink Pups — Whitelist</title>
-<meta name="description" content="Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.">
+<meta name="description" content="Scrawled ink hellhounds with burning eyes. Complete the requirements below, then apply for the whitelist.">
 <meta property="og:title" content="Ink Pups — Whitelist">
-<meta property="og:description" content="Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.">
+<meta property="og:description" content="Scrawled ink hellhounds with burning eyes. Complete the requirements below, then apply for the whitelist.">
 <meta name="theme-color" content="#0d0908">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>:root{--accent:#ff4a2e;--accent-2:#ffb347;--bg:#0d0908;}</style>
@@ -22,21 +22,21 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-    <p class="eyebrow">The pit is open</p>
+    <p class="eyebrow">Whitelist applications open</p>
     <h1><span class="c-name">Ink Pups</span></h1>
-    <p class="tagline">Scrawled ink hellhounds with burning eyes. Prove you're one of the pack, then apply for the whitelist.</p>
+    <p class="tagline">Scrawled ink hellhounds with burning eyes. Complete the requirements below, then apply for the whitelist.</p>
     <ol class="steps">
-      <li><span>1</span>Sniff out your X</li>
-      <li><span>2</span>Run with the pack</li>
-      <li><span>3</span>Send adoption papers</li>
+      <li><span>1</span>Verify your X account</li>
+      <li><span>2</span>Follow, like and repost on X</li>
+      <li><span>3</span>Submit your application</li>
     </ol>
-    <a class="btn primary" href="#tasks">Join the pack</a>
+    <a class="btn primary" href="#tasks">Apply for the whitelist</a>
     </div>
     <div class="hero-art" id="hero-art" aria-hidden="true"></div>
   </section>
 
   <section id="me" class="panel me" hidden aria-live="polite">
-    <h2>Your pup's collar</h2>
+    <h2>Your application</h2>
     <div class="me-card">
       <img class="me-av" id="me-av" alt="">
       <div class="me-who"><b id="me-name"></b><span id="me-user"></span><span class="me-server" id="me-server" hidden></span></div>
@@ -47,15 +47,15 @@
   </section>
 
   <section id="tasks" class="panel">
-    <h2>Pack check</h2>
-    <p class="hint">Hellhounds only go home with their own. Show us you're one of the pack.</p>
+    <h2>Requirements</h2>
+    <p class="hint">Complete every requirement to unlock the application.</p>
     <ol class="reqs" id="reqs"></ol>
     <p class="fine reqs-note" id="reqs-note"></p>
   </section>
 
   <section id="apply" class="panel locked" hidden>
-    <h2>Adoption papers</h2>
-    <p class="hint" id="apply-lock">Prove you're one of the pack above, then the papers unlock.</p>
+    <h2>Whitelist application</h2>
+    <p class="hint" id="apply-lock">Complete every requirement above to unlock the application.</p>
     <form id="apply-form" novalidate>
       <label>Wallet address
         <input name="wallet" id="f-wallet" autocomplete="off" spellcheck="false" placeholder="Paste your wallet address" required>
@@ -70,14 +70,14 @@
         <small class="err" data-for="answer"></small>
       </label>
       <label class="hp" aria-hidden="true">Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn primary" type="submit" id="submit">Send papers</button>
+      <button class="btn primary" type="submit" id="submit">Submit application</button>
       <p class="status" id="status" role="status"></p>
     </form>
   </section>
 
   <section id="done" class="panel" hidden>
-    <h2>Papers received</h2>
-    <p>Your adoption papers are in. Results go out on X.</p>
+    <h2>Application received</h2>
+    <p>Your application is in. Winners are announced on X.</p>
     <a class="btn primary" id="share-x" target="_blank" rel="noopener">Share on X</a>
   </section>
 </main>
