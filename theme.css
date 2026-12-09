@@ -48,3 +48,7 @@ input:focus,textarea:focus{border-color:var(--accent-2);box-shadow:0 0 16px #ff3
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{max-width:320px}}
 /* no step pills here: the hero is just the pit and the pup */
 .steps{display:none}
+/* centered top section like the other sites: title, tagline and button centered, art underneath */
+.hero{grid-template-columns:1fr!important;text-align:center;justify-items:center}
+.hero .hero-copy{width:100%}
+.hero .tagline{margin-left:auto;margin-right:auto}
