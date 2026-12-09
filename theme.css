@@ -97,3 +97,6 @@ input:focus,textarea:focus{border-color:var(--accent-2);box-shadow:0 0 16px #ff3
 .top .mu-btn{border:1px solid #ff7a3d;border-radius:999px;font:700 16px/1 Kalam,cursive;color:#ffb347;background:#1a0705;box-shadow:0 0 12px #ff3b1f55;opacity:1}
 .top .mu-btn.on{background:linear-gradient(#ff5a1f,#c41a06);color:#fff4e0;box-shadow:0 0 20px #ff3b1f99}
 .hero-art .pup svg{width:100%;height:100%;display:block}
+.top .mu-btn{--mu-slash-bg:#1a0705}
+@media(max-width:400px){.top .brand{font-size:22px}.dc-top{font-size:15px}}
+@media(max-width:360px){.top .brand{font-size:19px}.dc-top svg{display:none}}
