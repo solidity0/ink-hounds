@@ -3,8 +3,11 @@
   const G = window.InkPupsGen, art = document.getElementById('hero-art');
   const seed = G.hashSeed(String(WL.rnd()), 1);
   const traits = G.rollTraits(seed, { locks: { vibe: ['feral'] } });
-  art.innerHTML = '<div class="ring"></div><div class="pup"><img alt=""></div>';
-  art.querySelector('img').src = WL.svgUrl(G.renderSVG({ seed, traits, index: 1 }, { animate: true }));
+  // the pup is drawn straight into the page so it keeps moving on iPhones too
+  art.innerHTML = '<div class="ring"></div><div class="pup" role="img" aria-label="An Ink Pup"></div>';
+  const pup = art.querySelector('.pup');
+  pup.innerHTML = G.renderSVG({ seed, traits, index: 1 }, { animate: true });
+  const sv = pup.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); }
   const embers = WL.el('div', 'embers');
   const n = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 26;
   for (let i = 0; i < n; i++) {
