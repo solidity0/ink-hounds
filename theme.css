@@ -88,3 +88,8 @@ input:focus,textarea:focus{border-color:var(--accent-2);box-shadow:0 0 16px #ff3
 #tasks .req-mark{border-color:#ff3b1f44}
 #tasks .req.ok .req-mark{background-color:#ff4a2e;border-color:#ffb347;box-shadow:0 0 12px #ff3b1f}
 #tasks .btn{border-radius:999px}#tasks .rq-input{border-radius:999px}#tasks .rq-code{border-color:#ffb347;color:#ffb347}
+
+#tasks .req.doing{border-color:#ff8a3d66}
+#tasks .req.doing .req-mark{border:2px dashed #ffb347;box-shadow:0 0 10px #ff3b1f88}
+#tasks .req.doing .req-n{animation:ip-glow 1.4s ease-in-out infinite}
+@keyframes ip-glow{50%{filter:drop-shadow(0 0 6px #ff4a2e)}}
