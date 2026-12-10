@@ -43,6 +43,7 @@
     a.innerHTML = G.renderSVG({ seed, traits, index: i + 1 }, { animate: true });
     const sv = a.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); }
     c.querySelector('h3').textContent = name || 'Pup #' + (i + 1);
+    c.tv = { name: name || 'Pup #' + (i + 1), svg: a.innerHTML, traits };
     const chips = c.querySelector('.pf-chips');
     [['Vibe', traits.vibe], ['Coat', traits.coatColor], ['Ears', traits.ears]].forEach(([k, v]) => {
       if (!v || v === 'none') return;
@@ -90,7 +91,7 @@
     c.style.setProperty('--yes', 0); c.style.setProperty('--no', 0);
     if (dx > 90) fling(1);
     else if (dx < -90) fling(-1);
-    else { c.style.transition = 'transform .25s ease'; c.style.transform = ''; if (!moved) bark(); }
+    else { c.style.transition = 'transform .25s ease'; c.style.transform = ''; if (!moved) WL.viewTraits([c.tv], 0); }
   };
   stack.addEventListener('pointerup', end); stack.addEventListener('pointercancel', end);
   art.querySelector('.pf-yes').onclick = () => fling(1);
