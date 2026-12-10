@@ -43,7 +43,7 @@
     a.innerHTML = G.renderSVG({ seed, traits, index: i + 1 }, { animate: true });
     const sv = a.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); }
     c.querySelector('h3').textContent = name || 'Pup #' + (i + 1);
-    c.tv = { name: name || 'Pup #' + (i + 1), svg: a.innerHTML, traits };
+    c.tv = pupItem(seed, traits, i + 1, name, a.innerHTML);
     const chips = c.querySelector('.pf-chips');
     [['Vibe', traits.vibe], ['Coat', traits.coatColor], ['Ears', traits.ears]].forEach(([k, v]) => {
       if (!v || v === 'none') return;
@@ -51,6 +51,15 @@
     });
     return c;
   }
+  function pupItem(seed, traits, index, name, svg) {
+    const rarity = {};
+    Object.entries(traits).forEach(([k, v]) => { try { const t = G.findTrait && G.findTrait(k, v); if (t && t.rarity) rarity[k] = t.rarity; } catch (e) { /* not a table trait */ } });
+    return { name: name || 'Pup #' + index, sub: 'Ink Pup #' + index, id: seed + ':' + index, svg: svg || G.renderSVG({ seed, traits, index }, { animate: true }), traits, rarity };
+  }
+  WL.gen = G;
+  WL.pool = (n) => Array.from({ length: n }, () => { const k = WL.rnd() % 100000, seed = G.hashSeed(String(k), 1), traits = G.rollTraits(seed, {});
+    let nm = ''; try { nm = G.characterName(k + 1, seed); } catch (e) { /* older engine */ }
+    return pupItem(seed, traits, k + 1, nm); });
   const topCard = () => stack.lastElementChild;
   function fill() {
     while (stack.children.length < 3) stack.insertBefore(makeCard(), stack.firstChild);
