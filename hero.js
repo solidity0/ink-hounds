@@ -1,4 +1,4 @@
-/* Ink Hounds: "Pup Finder", a pet-adoption app for hellhounds.
+/* Ink Hounds: "Hound Finder", a pet-adoption app for hellhounds.
    - The hero is a swipeable deck of pups: swipe right (or ♥) to pet one, left (or ✕) for the next, "Bark" to hear it.
      Each pup reacts out loud: a happy yip and panting when petted, a whine when skipped, its own bark/growl/howl.
    - The brand gets its own little header, and the old top bar becomes an app-style dock at the bottom of the screen
@@ -19,10 +19,10 @@
   // ---- the deck
   art.removeAttribute('aria-hidden');
   art.innerHTML = '<div class="pf-stack" aria-live="polite"></div>'
-    + '<div class="pf-actions"><button type="button" class="pf-no" aria-label="Next pup">✕</button>'
+    + '<div class="pf-actions"><button type="button" class="pf-no" aria-label="Next hound">✕</button>'
     + '<button type="button" class="pf-bark">Bark</button>'
-    + '<button type="button" class="pf-yes" aria-label="Pet this pup">♥</button></div>'
-    + '<p class="pf-hint">Swipe right to pet · left for the next pup</p>';
+    + '<button type="button" class="pf-yes" aria-label="Pet this hound">♥</button></div>'
+    + '<p class="pf-hint">Swipe right to pet · left for the next hound</p>';
   const stack = art.querySelector('.pf-stack');
   const VOICES = [
     { snd: 'bark', k: 0.75, say: 'WOOF!' }, { snd: 'bark', k: 1.35, say: 'ARF ARF!' },
@@ -42,7 +42,7 @@
     const a = c.querySelector('.pf-art');
     a.innerHTML = G.renderSVG({ seed, traits, index: i + 1 }, { animate: true });
     const sv = a.querySelector('svg'); if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); }
-    c.querySelector('h3').textContent = name || 'Pup #' + (i + 1);
+    c.querySelector('h3').textContent = name || 'Hound #' + (i + 1);
     c.tv = pupItem(seed, traits, i + 1, name, a.innerHTML);
     const chips = c.querySelector('.pf-chips');
     [['Vibe', traits.vibe], ['Coat', traits.coatColor], ['Ears', traits.ears]].forEach(([k, v]) => {
@@ -54,7 +54,7 @@
   function pupItem(seed, traits, index, name, svg) {
     const rarity = {};
     Object.entries(traits).forEach(([k, v]) => { try { const t = G.findTrait && G.findTrait(k, v); if (t && t.rarity) rarity[k] = t.rarity; } catch (e) { /* not a table trait */ } });
-    return { name: name || 'Pup #' + index, sub: 'Ink Hound #' + index, id: seed + ':' + index, svg: svg || G.renderSVG({ seed, traits, index }, { animate: true }), traits, rarity };
+    return { name: name || 'Hound #' + index, sub: 'Ink Hound #' + index, id: seed + ':' + index, svg: svg || G.renderSVG({ seed, traits, index }, { animate: true }), traits, rarity };
   }
   WL.gen = G;
   WL.pool = (n) => Array.from({ length: n }, () => { const k = WL.rnd() % 100000, seed = G.hashSeed(String(k), 1), traits = G.rollTraits(seed, {});
@@ -71,7 +71,7 @@
   }
   function fling(dir) {
     const c = topCard(); if (!c || c.classList.contains('gone')) return;
-    if (dir > 0) { say('yip', 1.2); setTimeout(() => say('pant'), 260); bubble(c, '♥ Good pup!'); }
+    if (dir > 0) { say('yip', 1.2); setTimeout(() => say('pant'), 260); bubble(c, '♥ Good hound!'); }
     else { say('whine'); bubble(c, 'aww…'); }
     c.classList.add('gone'); c.style.transition = 'transform .45s ease, opacity .45s ease';
     c.style.transform = 'translate(' + dir * 140 + '%, -10px) rotate(' + dir * 24 + 'deg)'; c.style.opacity = '0';

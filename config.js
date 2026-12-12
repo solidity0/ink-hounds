@@ -1,6 +1,6 @@
 // Site settings. Edit this file to rename the collection or connect the Google Sheet (see SETUP.md).
 window.SITE = {
-  name: "Ink Pups",
+  name: "Ink Hounds",
   slug: "ink-pups",
   // Google Apps Script web app URL (SETUP.md). Until it's set, the form says applications open soon.
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbyaqUMn_eRMLBK-uddU-yomUDcI65u_SPMsKo_NhDAv6qWgk4LagWSE8aCOYUhtiw0/exec',
