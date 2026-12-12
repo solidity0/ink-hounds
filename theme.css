@@ -97,3 +97,9 @@ input:focus,textarea:focus{border-color:var(--blood);background:#0a0908;box-shad
   .hero .steps{order:5;max-width:none}.hero .btn.primary{order:6;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){.ih-art svg{transition:none}}
+
+/* trait drop-down: a ledger entry between double rules, old-print small caps, a fleuron that turns when open */
+.tv-sum{background:transparent;border:0;border-top:3px double currentColor;border-bottom:3px double currentColor;border-radius:0;padding:12px 4px;font:400 21px/1 'IM Fell English SC',serif;letter-spacing:.04em}
+.tv-sum-n{font:italic 400 14px 'IM Fell English',serif;opacity:.7}
+.tv-sum::after{border:0;width:auto;height:auto;content:'❧';font:400 22px/1 serif;color:var(--accent,#c8141e);transform:rotate(0);transition:transform .25s}
+.tv-more[open]>.tv-sum::after{transform:rotate(90deg)}
