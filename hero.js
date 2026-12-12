@@ -1,4 +1,4 @@
-/* Ink Pups: "Pup Finder", a pet-adoption app for hellhounds.
+/* Ink Hounds: "Pup Finder", a pet-adoption app for hellhounds.
    - The hero is a swipeable deck of pups: swipe right (or ♥) to pet one, left (or ✕) for the next, "Bark" to hear it.
      Each pup reacts out loud: a happy yip and panting when petted, a whine when skipped, its own bark/growl/howl.
    - The brand gets its own little header, and the old top bar becomes an app-style dock at the bottom of the screen
@@ -54,7 +54,7 @@
   function pupItem(seed, traits, index, name, svg) {
     const rarity = {};
     Object.entries(traits).forEach(([k, v]) => { try { const t = G.findTrait && G.findTrait(k, v); if (t && t.rarity) rarity[k] = t.rarity; } catch (e) { /* not a table trait */ } });
-    return { name: name || 'Pup #' + index, sub: 'Ink Pup #' + index, id: seed + ':' + index, svg: svg || G.renderSVG({ seed, traits, index }, { animate: true }), traits, rarity };
+    return { name: name || 'Pup #' + index, sub: 'Ink Hound #' + index, id: seed + ':' + index, svg: svg || G.renderSVG({ seed, traits, index }, { animate: true }), traits, rarity };
   }
   WL.gen = G;
   WL.pool = (n) => Array.from({ length: n }, () => { const k = WL.rnd() % 100000, seed = G.hashSeed(String(k), 1), traits = G.rollTraits(seed, {});
